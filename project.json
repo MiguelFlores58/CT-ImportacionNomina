@@ -8,7 +8,7 @@
     "UiPath.GSuite.Activities": "[2.6.20-preview]",
     "UiPath.Mail.Activities": "[1.22.2]",
     "UiPath.MicrosoftOffice365.Activities": "[2.6.20-preview]",
-    "UiPath.System.Activities": "[24.3.1]",
+    "UiPath.System.Activities": "[25.8.0]",
     "UiPath.Testing.Activities": "[24.4.0-preview]",
     "UiPath.UIAutomation.Activities": "[23.10.9]",
     "UiPath.WebAPI.Activities": "[1.18.0]"
