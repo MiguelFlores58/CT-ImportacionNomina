@@ -57,6 +57,7 @@
       <x:String>UiPath.Platform.ResourceHandling</x:String>
       <x:String>UiPath.GSuite.Activities.Models</x:String>
       <x:String>UiPath.GSuite.Sheets.Contracts</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -125,9 +126,13 @@
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.GSuite</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Comparar_archivos_Fijos_y_Totales" sap:VirtualizedContainerService.HintSize="1104,3661" sap2010:WorkflowViewState.IdRef="Sequence_47">
+  <Sequence DisplayName="Comparar_archivos_Fijos_y_Totales" sap:VirtualizedContainerService.HintSize="1232,11864" sap2010:WorkflowViewState.IdRef="Sequence_47">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="vNombreArchivo" />
       <Variable x:TypeArguments="x:String" Name="vNombreHoja" />
@@ -145,18 +150,19 @@
       <Variable x:TypeArguments="x:String" Name="vArchTotales" />
       <Variable x:TypeArguments="x:String" Name="vArchPagos" />
       <Variable x:TypeArguments="x:String" Name="strGoogleID" />
+      <Variable x:TypeArguments="x:Int32" Name="intNumRen" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="538,275" sap2010:WorkflowViewState.IdRef="InputDialog_1" IsPassword="False" Label="Ingrese el numero de semana" Title="Ingrese el numero de semana" TopMost="False">
+    <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input Dialog" sap:VirtualizedContainerService.HintSize="574,275" sap2010:WorkflowViewState.IdRef="InputDialog_1" IsPassword="False" Label="Ingrese el numero de semana" Title="Ingrese el numero de semana" TopMost="False">
       <ui:InputDialog.Result>
         <OutArgument x:TypeArguments="x:String">[strNumSemana]</OutArgument>
       </ui:InputDialog.Result>
     </ui:InputDialog>
-    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="538,57" sap2010:WorkflowViewState.IdRef="CommentOut_13">
+    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="574,57" sap2010:WorkflowViewState.IdRef="CommentOut_13">
       <ui:CommentOut.Body>
         <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="502,613" sap2010:WorkflowViewState.IdRef="Sequence_26">
           <sap:WorkflowViewStateService.ViewState>
@@ -218,7 +224,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:CommentOut>
-    <Sequence DisplayName="Principal" sap:VirtualizedContainerService.HintSize="538,1331" sap2010:WorkflowViewState.IdRef="Sequence_25">
+    <Sequence DisplayName="Principal" sap:VirtualizedContainerService.HintSize="574,7987" sap2010:WorkflowViewState.IdRef="Sequence_25">
       <Sequence.Variables>
         <Variable x:TypeArguments="x:String" Name="strYear" />
         <Variable x:TypeArguments="x:String" Name="strArchPagos" />
@@ -232,7 +238,7 @@
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <Sequence DisplayName="Inicializacion" sap:VirtualizedContainerService.HintSize="504,57" sap2010:WorkflowViewState.IdRef="Sequence_27">
+      <Sequence DisplayName="Inicializacion" sap:VirtualizedContainerService.HintSize="540,57" sap2010:WorkflowViewState.IdRef="Sequence_27">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -272,10 +278,10 @@
           </Assign.Value>
         </Assign>
       </Sequence>
-      <Sequence DisplayName="Leer archivos excel a data table" sap:VirtualizedContainerService.HintSize="504,57" sap2010:WorkflowViewState.IdRef="Sequence_28">
+      <Sequence DisplayName="Leer archivos excel a data table" sap:VirtualizedContainerService.HintSize="540,380" sap2010:WorkflowViewState.IdRef="Sequence_28">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
@@ -300,13 +306,38 @@
           </sap:WorkflowViewStateService.ViewState>
         </ui:CommentOut>
       </Sequence>
-      <Sequence DisplayName="Procesar dtFijos -1/2" sap:VirtualizedContainerService.HintSize="504,765" sap2010:WorkflowViewState.IdRef="Sequence_29">
+      <Sequence DisplayName="Procesar dtFijos -1/2" sap:VirtualizedContainerService.HintSize="540,1334" sap2010:WorkflowViewState.IdRef="Sequence_29">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
+        <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="num_emp" DataTable="[dtFijos]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="470,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_5" />
+        <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtFijos]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="470,348" sap2010:WorkflowViewState.IdRef="ForEachRow_7">
+          <ui:ForEachRow.Body>
+            <ActivityAction x:TypeArguments="sd:DataRow">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="468,166" sap2010:WorkflowViewState.IdRef="Sequence_62">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,106" sap2010:WorkflowViewState.IdRef="Assign_25">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Object">[CurrentRow("Num_Emp")]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Object">[CurrentRow("clave_empleado")]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEachRow.Body>
+        </ui:ForEachRow>
         <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Nombre Completo" DataTable="[dtFijos]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="470,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1" />
         <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtFijos]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="470,348" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
           <ui:ForEachRow.Body>
@@ -325,7 +356,7 @@
                     <OutArgument x:TypeArguments="x:Object">[CurrentRow("Nombre Completo")]</OutArgument>
                   </Assign.To>
                   <Assign.Value>
-                    <InArgument x:TypeArguments="x:Object">[CurrentRow("Nombre").ToString + " " +CurrentRow("ape_paterno").ToString + " " + CurrentRow("ape_materno").ToString]</InArgument>
+                    <InArgument x:TypeArguments="x:Object" xml:space="preserve">[CurrentRow("ape_paterno").ToString  &amp; " " &amp; CurrentRow("ape_materno").ToString  + " " + CurrentRow("Nombre").ToString]</InArgument>
                   </Assign.Value>
                 </Assign>
               </Sequence>
@@ -346,13 +377,13 @@
           </ui:SortDataTable.ColumnIndex>
         </ui:SortDataTable>
       </Sequence>
-      <Sequence DisplayName="Procesar dtTotales - 1/2" sap:VirtualizedContainerService.HintSize="504,57" sap2010:WorkflowViewState.IdRef="Sequence_31">
+      <Sequence DisplayName="Procesar dtTotales - 1/2" sap:VirtualizedContainerService.HintSize="540,1309" sap2010:WorkflowViewState.IdRef="Sequence_31">
         <Sequence.Variables>
           <Variable x:TypeArguments="x:Int32" Name="vIdxRen" />
         </Sequence.Variables>
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
@@ -417,10 +448,10 @@
           </ui:ForEachRow.Body>
         </ui:ForEachRow>
       </Sequence>
-      <Sequence DisplayName="Procesar dtTotales-2/2" sap:VirtualizedContainerService.HintSize="504,57" sap2010:WorkflowViewState.IdRef="Sequence_33">
+      <Sequence DisplayName="Procesar dtTotales-2/2" sap:VirtualizedContainerService.HintSize="540,646" sap2010:WorkflowViewState.IdRef="Sequence_33">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
@@ -470,13 +501,13 @@
           </ui:ForEachRow.Body>
         </ui:ForEachRow>
       </Sequence>
-      <Sequence DisplayName="Procesar dtFijos - 2/2" sap:VirtualizedContainerService.HintSize="504,57" sap2010:WorkflowViewState.IdRef="Sequence_37">
+      <Sequence DisplayName="Procesar dtFijos - 2/2" sap:VirtualizedContainerService.HintSize="540,1532" sap2010:WorkflowViewState.IdRef="Sequence_37">
         <Sequence.Variables>
           <Variable x:TypeArguments="x:Int32" Name="vIdxRen" />
         </Sequence.Variables>
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
-            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
@@ -543,13 +574,14 @@
           </sap:WorkflowViewStateService.ViewState>
         </ui:ForEachRow>
       </Sequence>
-      <Sequence DisplayName="Procesar dtPagos" sap:VirtualizedContainerService.HintSize="504,189" sap2010:WorkflowViewState.IdRef="Sequence_61">
+      <Sequence DisplayName="Procesar dtPagos" sap:VirtualizedContainerService.HintSize="540,2637" sap2010:WorkflowViewState.IdRef="Sequence_61">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <Assign sap:VirtualizedContainerService.HintSize="434,106" sap2010:WorkflowViewState.IdRef="Assign_24">
+        <Assign sap:VirtualizedContainerService.HintSize="506,115" sap2010:WorkflowViewState.IdRef="Assign_24">
           <Assign.To>
             <OutArgument x:TypeArguments="sd:DataTable">[dtPagos]</OutArgument>
           </Assign.To>
@@ -557,9 +589,80 @@
             <InArgument x:TypeArguments="sd:DataTable">[dtFijos.DefaultView.ToTable(False, "clave_empleado", "Nombre Completo", "Totales")]</InArgument>
           </Assign.Value>
         </Assign>
+        <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Compara_Clave" DataTable="[dtPagos]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="506,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_6" />
+        <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Compara_Nombre" DataTable="[dtPagos]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="506,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_7" />
+        <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Compara_Importe" DataTable="[dtPagos]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="506,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_8" />
+        <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="T-Clave_Empleado" DataTable="[dtPagos]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="506,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_9" />
+        <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="T-nombre_empleado" DataTable="[dtPagos]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="506,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_10" />
+        <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="T-monto" DataTable="[dtPagos]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="506,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_11" />
+        <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtPagos]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="506,1113" sap2010:WorkflowViewState.IdRef="ForEachRow_8">
+          <ui:ForEachRow.Body>
+            <ActivityAction x:TypeArguments="sd:DataRow">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="504,940" sap2010:WorkflowViewState.IdRef="Sequence_63">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="x:Int32" Name="vIdxRen_Pagos" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LookupDataTable CellValue="{x:Null}" LookupColumnIndex="{x:Null}" LookupDataColumn="{x:Null}" TargetColumnIndex="{x:Null}" TargetColumnName="{x:Null}" TargetDataColumn="{x:Null}" DataTable="[dtTotales]" DisplayName="Lookup Data Table" sap:VirtualizedContainerService.HintSize="470,329" sap2010:WorkflowViewState.IdRef="LookupDataTable_3" LookupColumnName="clave_empleado" LookupValue="[CStr(CurrentRow(&quot;clave_empleado&quot;))]" RowIndex="[vIdxRen_Pagos]" />
+                <If Condition="[vIdxRen_Pagos &gt; 0]" sap:VirtualizedContainerService.HintSize="470,551" sap2010:WorkflowViewState.IdRef="If_12">
+                  <If.Then>
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,396" sap2010:WorkflowViewState.IdRef="Sequence_64">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Assign sap:VirtualizedContainerService.HintSize="434,115" sap2010:WorkflowViewState.IdRef="Assign_26">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Object">[CurrentRow("T-Clave_Empleado")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Object">[dtTotales.Rows(vIdxRen_Pagos)("clave_empleado")]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign sap:VirtualizedContainerService.HintSize="434,115" sap2010:WorkflowViewState.IdRef="Assign_27">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Object">[CurrentRow("T-nombre_empleado")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Object">[dtTotales.Rows(vIdxRen_Pagos)("nombre_empleado")]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <Assign sap:VirtualizedContainerService.HintSize="434,106" sap2010:WorkflowViewState.IdRef="Assign_28">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Object">[CurrentRow("T-monto")]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Object">[dtTotales.Rows(vIdxRen_Pagos)("monto")]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,25" sap2010:WorkflowViewState.IdRef="Sequence_65">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Sequence>
+                  </If.Else>
+                </If>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEachRow.Body>
+        </ui:ForEachRow>
       </Sequence>
     </Sequence>
-    <Assign sap:VirtualizedContainerService.HintSize="538,115" sap2010:WorkflowViewState.IdRef="Assign_22">
+    <Assign sap:VirtualizedContainerService.HintSize="574,115" sap2010:WorkflowViewState.IdRef="Assign_22">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[strGoogleID]</OutArgument>
       </Assign.To>
@@ -567,22 +670,22 @@
         <InArgument x:TypeArguments="x:String">1kyQAfSqNsHewXqTxAneHGS1l92tCcsZosmu5SJ4TMSM</InArgument>
       </Assign.Value>
     </Assign>
-    <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="jcorpustrio@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="538,1751" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_1" Mode="EnterId" SpreadsheetId="[strGoogleID]" UseConnectionService="False" UserEmail="jcorpustrio@gmail.com">
+    <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="jcorpustrio@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="574,3298" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_1" Mode="EnterId" SpreadsheetId="[strGoogleID]" UseConnectionService="False" UserEmail="jcorpustrio@gmail.com">
       <ugas:GoogleSheetsApplicationScope.Body>
         <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="486,1431" sap2010:WorkflowViewState.IdRef="Sequence_49">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="522,2978" sap2010:WorkflowViewState.IdRef="Sequence_49">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If Condition="[dtFijos.RowCount &gt; 0]" DisplayName="Si se hace la pestaña de Fijos" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="If_9">
+            <If Condition="[dtFijos.RowCount &gt; 0]" DisplayName="Si se hace la pestaña de Fijos" sap:VirtualizedContainerService.HintSize="488,629" sap2010:WorkflowViewState.IdRef="If_9">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
@@ -608,7 +711,7 @@
                 </Sequence>
               </If.Else>
             </If>
-            <If Condition="[dtTotales.RowCount &gt; 0]" DisplayName="Si se hace la pestaña de Totales" sap:VirtualizedContainerService.HintSize="452,694" sap2010:WorkflowViewState.IdRef="If_10">
+            <If Condition="[dtTotales.RowCount &gt; 0]" DisplayName="Si se hace la pestaña de Totales" sap:VirtualizedContainerService.HintSize="488,694" sap2010:WorkflowViewState.IdRef="If_10">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -636,20 +739,47 @@
                 </Sequence>
               </If.Else>
             </If>
-            <If Condition="[dtPagos.RowCount &gt; 0]" DisplayName="Si se hace la pestaña de Pagos" sap:VirtualizedContainerService.HintSize="452,620" sap2010:WorkflowViewState.IdRef="If_11">
+            <If Condition="[dtPagos.RowCount &gt; 0]" DisplayName="Si se hace la pestaña de Pagos" sap:VirtualizedContainerService.HintSize="488,1595" sap2010:WorkflowViewState.IdRef="If_11">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,465" sap2010:WorkflowViewState.IdRef="Sequence_55">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,1440" sap2010:WorkflowViewState.IdRef="Sequence_55">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <uga:AddNewSheet Columns="{x:Null}" ContinueOnError="{x:Null}" PositionIndex="{x:Null}" Rows="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" DisplayName="Add New Sheet" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AddNewSheet_3" SheetName="[&quot;Pagos&quot; + strNumSemana]" />
-                  <uga:WriteRange ContinueOnError="{x:Null}" Request="{x:Null}" Result="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" DataTable="[dtPagos]" DisplayName="Write Range" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="416,238" sap2010:WorkflowViewState.IdRef="WriteRange_4" IncludeHeaders="True" IsInsideBatchUpdateScope="False" SheetName="[&quot;Pagos&quot; + strNumSemana]" StartingCell="G1" />
+                  <uga:AddNewSheet Columns="{x:Null}" ContinueOnError="{x:Null}" PositionIndex="{x:Null}" Rows="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" DisplayName="Add New Sheet" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="452,167" sap2010:WorkflowViewState.IdRef="AddNewSheet_3" SheetName="[&quot;Pagos&quot; + strNumSemana]" />
+                  <uga:WriteRange ContinueOnError="{x:Null}" Request="{x:Null}" Result="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" DataTable="[dtPagos]" DisplayName="Write Range" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="452,247" sap2010:WorkflowViewState.IdRef="WriteRange_4" IncludeHeaders="True" IsInsideBatchUpdateScope="False" SheetName="[&quot;Pagos&quot; + strNumSemana]" StartingCell="A1" />
+                  <Assign sap:VirtualizedContainerService.HintSize="452,115" sap2010:WorkflowViewState.IdRef="Assign_29">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[intNumRen]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[dtPagos.RowCount]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:ForEach x:TypeArguments="x:Int32" CurrentIndex="{x:Null}" DisplayName="For Each currentNumber" sap:VirtualizedContainerService.HintSize="452,851" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[Enumerable.Range(2, intNumRen)]">
+                    <ui:ForEach.Body>
+                      <ActivityAction x:TypeArguments="x:Int32">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="x:Int32" Name="currentNumber" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,729" sap2010:WorkflowViewState.IdRef="Sequence_66">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;D&quot; &amp; currentNumber.ToString]" DisplayName="Formula para comparar cve empleado" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="416,226" sap2010:WorkflowViewState.IdRef="WriteCell_2" IsInsideBatchUpdateScope="False" SheetName="[&quot;Pagos&quot; + strNumSemana]" Value="[&quot;=A&quot; &amp; currentNumber.ToString &amp; &quot;=&quot; &amp; &quot;G&quot; &amp;currentNumber.ToString]" />
+                          <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;E&quot; &amp; currentNumber.ToString]" DisplayName="Formula para comparar nombre Empleado" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="416,226" sap2010:WorkflowViewState.IdRef="WriteCell_3" IsInsideBatchUpdateScope="False" SheetName="[&quot;Pagos&quot; + strNumSemana]" Value="[&quot;=B&quot; &amp; currentNumber.ToString &amp; &quot;=&quot; &amp; &quot;H&quot; &amp;currentNumber.ToString]" />
+                          <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;F&quot; &amp; currentNumber.ToString]" DisplayName="Formula para detectar diferencias monto" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="416,217" sap2010:WorkflowViewState.IdRef="WriteCell_1" IsInsideBatchUpdateScope="False" SheetName="[&quot;Pagos&quot; + strNumSemana]" Value="[&quot;=C&quot; &amp; currentNumber.ToString &amp; &quot;-&quot; &amp; &quot;I&quot; &amp;currentNumber.ToString]" />
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:ForEach.Body>
+                  </ui:ForEach>
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_54">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_54">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -673,6 +803,6 @@
         </InArgument>
       </ugas:GoogleSheetsApplicationScope.CredentialSecret>
     </ugas:GoogleSheetsApplicationScope>
-    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="538,109" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;Proceso de comparacion terminado&quot;]" />
+    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="574,109" sap2010:WorkflowViewState.IdRef="MessageBox_3" Text="[&quot;Proceso de comparacion terminado&quot;]" />
   </Sequence>
 </Activity>
