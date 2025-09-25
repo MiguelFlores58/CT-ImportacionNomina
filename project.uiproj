@@ -1,0 +1,6 @@
+{
+  "Name": "Importacion Nomina",
+  "ProjectType": "Process",
+  "Description": "Importa la nómina y compara las tablas para su validación",
+  "MainFile": "Principal.xaml"
+}
